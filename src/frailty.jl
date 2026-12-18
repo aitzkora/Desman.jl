@@ -4,7 +4,7 @@ computes the density of the `i`-th latrine against the `selVar` collection of co
 """
 function pdf_frailty(bio::Biotope, i::Int64, selVar::Vector{Int64}, ::Type{T}) where {T<:Real}
   function proxyDistCov(w::T, λ::Vector{T})
-    return prod_diff(weibull_diff, bio,i, selVar,w,λ) * Γh(λ[3], w)
+    return prod_diff_exclude(weibull_diff, bio,i, selVar,w,λ) * Γh(λ[3], w)
   end
   return proxyDistCov
 end
@@ -19,7 +19,7 @@ computes the derivativ of the density of the `i`-th latrine against the `selVar`
 
 function grad_pdf_frailty(bio::Biotope, i::Int64, selVar::Vector{Int64}, ::Type{T}) where {T<:Real}
   function proxyGrad(w::T, λ::Vector{T})
-    p_wei = prod_diff(weibull_diff, bio, i, selVar, w, λ)
+    p_wei = prod_diff_exclude(weibull_diff, bio, i, selVar, w, λ)
     ∂pdf = zeros(T, size(λ))
     for (jj, j) in enumerate(bio.idxLat[i])
         σ = view(bio.matCov, j, selVar)
@@ -43,7 +43,7 @@ function hessian_pdf_frailty(bio::Biotope, i::Int64, selVar::Vector{Int64}, ::Ty
     n = size(λ,1)
     ∇²pdf = zeros(T,n, n)
     # first the ∂²₃pdf...
-    p_wei = prod_diff(weibull_diff, bio, i, selVar, w, λ)
+    p_wei = prod_diff_exclude(weibull_diff, bio, i, selVar, w, λ)
     # gero ∂²μᵢμ₃
     ∂pdf = zeros(T, size(λ))
     for j in bio.idxLat[i]
@@ -53,7 +53,7 @@ function hessian_pdf_frailty(bio::Biotope, i::Int64, selVar::Vector{Int64}, ::Ty
       accu=zeros(T,n,n)
       for k in bio.idxLat[i]
 	    if (k!=j)
-           accu += prod_diff_double_exclude(weibull_diff, bio, i, selVar, w, λ, k, j) .* grad_weibull_diff(σ, λ, w, T(bio.durd[j]), T(bio.durg[j])) * grad_weibull_diff(σ, λ, w, T(bio.durd[k]), T(bio.durg[k]))'
+           accu += prod_diff_exclude(weibull_diff, bio, i, selVar, w, λ, k, j) .* grad_weibull_diff(σ, λ, w, T(bio.durd[j]), T(bio.durg[j])) * grad_weibull_diff(σ, λ, w, T(bio.durd[k]), T(bio.durg[k]))'
         end
       end
       ∇²pdf += accu 

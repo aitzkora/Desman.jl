@@ -1,5 +1,4 @@
 using LinearAlgebra
-using Libdl:dlopen, dlsym
 using Printf
 using Ipopt
 using StringViews, Mmap

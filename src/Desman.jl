@@ -1,6 +1,5 @@
 module Desman
 
-using Revise
 # Desmanen komunei buruzko informazioa 😉
 export Biotope
 include("biotope.jl")
@@ -10,7 +9,7 @@ export weibull_diff, grad_weibull_diff, hessian_weibull_diff
 include("weibull.jl")
 
 # product functions
-export prod_diff_exclude, prod_diff
+export prod_diff_exclude
 include("products.jl")
 
 # Γ related functions
@@ -27,17 +26,12 @@ export logLikelihood, grad_logLikelihood, hessian_logLikelihood,
 include("likelihood.jl")
 
 # optimization algos
-export optimizeINRIA, optimizeIpopt
+export optimizeIpopt
 include("optimize.jl")
 
 # Miscellanous
 export blanksPad
 include("misc.jl")
-
-# code called at the beginning of the import
-function __init__()
-  init_N2QN1()
-end
 
 export datapath 
 datapath = joinpath(dirname(pathof(Desman)), "..", "data")  # ☣️ non-relocatable
