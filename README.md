@@ -15,5 +15,6 @@ include("demo.jl")
 
 # Dedication
 
-This works is dedicated to all the Desmans of the Pyrenees
-![Desman](https://commons.wikimedia.org/wiki/File:Galemys_pyrenaicus_01_by-dpc.jpg)
+This works is dedicated to all the Desmans of the Pyrenees.
+
+![Galemys pyrenaicus](./assets/DesmanTxikia.jpg)
